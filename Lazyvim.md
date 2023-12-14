@@ -1,8 +1,7 @@
 # Install nvim-java on Lazyvim
 
-> [!WARNING]
-> nvim-java will setup dap configurations automatically. However, setting keymaps for debugging has to be done on your
-> own
+> [!IMPORTANT]
+> For debugging, install `dap.core` `LazyExtra` package 
 
 Installing nvim-java is super easy
 
