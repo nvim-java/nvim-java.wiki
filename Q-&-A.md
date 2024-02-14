@@ -1,4 +1,3 @@
-
 ## :no_entry: `Unknown purl type: openvsx`
 
 <details>
@@ -8,5 +7,84 @@
 This is not related to `nvim-java` but you can solve it by updating `mason.nvim` plugin.
 
 Case of this error is, mason-registry recently added packages from openvsx registry. However, old mason.nvim plugin does not know how to process this registry type.
+
+</details>
+
+## :no_entry: `Cannot find package "xxxxx"`
+
+<details>
+
+<summary>Solution</summary>
+
+This issue occurs due to the way you have configured Mason.nvim. Follow the instructions below to correctly configure Mason.nvim using Lazy.nvim.
+
+### Method 1: use `opts` instead of `config` function to setup mason
+
+```lua
+return {
+	'williamboman/mason.nvim',
+	opts = {
+		ui = {
+			icons = {
+				package_installed = '✓',
+				package_pending = '➜',
+				package_uninstalled = '✗',
+			},
+		},
+	},
+	-- use OPTS property to pass the configuration
+	-- lazy vim call the setup function for you
+
+	-- config = function()
+	-- 	require('mason').setup({})
+	-- end
+	-- ^^^^^^^^^^^^^^^^ DON'T DO THIS
+}
+
+```
+
+### Method 2: If you have complex configuration inside `config`, you can pass a function to `opts`
+
+```lua
+return {
+	'williamboman/mason.nvim',
+	opts = function()
+		-- do all your complex stuff here
+
+		return {
+			ui = {
+				icons = {
+					package_installed = '✓',
+					package_pending = '➜',
+					package_uninstalled = '✗',
+				},
+			},
+		}
+	end,
+}
+```
+
+### Method 3: If you really want to use `config` property for some reason, consider the default values
+
+```lua
+return {
+	'williamboman/mason.nvim',
+	config = function(_, opts)
+		local conf = vim.tbl_deep_extend('keep', opts, {
+			ui = {
+				icons = {
+					package_installed = '✓',
+					package_pending = '➜',
+					package_uninstalled = '✗',
+				},
+			},
+		})
+		-- ^^^^^ Here we are basically merge you configuration with OPTS
+		-- OPTS contains configurations defined elsewhere like nvim-java
+
+		require('mason').setup(conf)
+	end,
+}
+```
 
 </details>
