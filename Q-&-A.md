@@ -88,3 +88,28 @@ return {
 ```
 
 </details>
+
+## :no_entry: How to remove noisy and annoying `jdtls` notifications
+
+<details>
+
+<summary>Solution</summary>
+
+If you find following notifications annoying, first of all, this has nothing to do with this plugin,
+BUT you can simply remove them when you are setting up the language server. 
+
+![image](https://github.com/nvim-java/nvim-java/assets/18459807/4dd4b20a-020d-463e-bcc5-85989affb469)
+
+
+Here is how you can do it.
+
+```lua
+require("lspconfig").jdtls.setup({
+	handlers = {
+		-- By assigning an empty function, you can remove the notifications
+		-- printed to the cmd
+		["$/progress"] = function(_, result, ctx) end,
+	},
+})
+```
+</details>
