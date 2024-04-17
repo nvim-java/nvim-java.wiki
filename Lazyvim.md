@@ -1,7 +1,7 @@
 # Install nvim-java on Lazyvim
 
 > [!IMPORTANT]
-> For debugging, install `dap.core` `LazyExtra` package 
+> For debugging, install `dap.core` `LazyExtra` package
 
 Installing nvim-java is super easy
 
@@ -39,6 +39,8 @@ return {
       },
     },
   }
+  opts = {},
 }
 ```
+
 - Enjoy
