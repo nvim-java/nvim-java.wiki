@@ -112,4 +112,22 @@ require("lspconfig").jdtls.setup({
 	},
 })
 ```
+
+</details>
+
+## :no_entry: LSP doesn't work on Maven projects
+
+<details>
+
+<summary>Solution</summary>
+
+- Go to the project and run
+
+```shell
+mvn eclipse:clean eclipse:eclipse
+```
+- Now open the project in Neovim
+
+Read [this](https://docs.geotools.org/latest/userguide/build/maven/eclipse.html) article for more information
+
 </details>
