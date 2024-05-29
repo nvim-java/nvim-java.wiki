@@ -1,15 +1,3 @@
-## :no_entry: `Unknown purl type: openvsx`
-
-<details>
-
-<summary>Solution</summary>
-
-This is not related to `nvim-java` but you can solve it by updating `mason.nvim` plugin.
-
-Case of this error is, mason-registry recently added packages from openvsx registry. However, old mason.nvim plugin does not know how to process this registry type.
-
-</details>
-
 ## :no_entry: `Cannot find package "xxxxx"`
 
 <details>
@@ -89,6 +77,43 @@ return {
 
 </details>
 
+## :no_entry: LSP doesn't work on Maven projects
+
+<details>
+
+<summary>Solution</summary>
+
+- Go to the project and run
+
+```shell
+mvn eclipse:clean eclipse:eclipse
+```
+- Now open the project in Neovim
+
+Read [this](https://docs.geotools.org/latest/userguide/build/maven/eclipse.html) article for more information
+
+</details>
+
+## :no_entry: `To enrich the config, XXX should already be present`
+
+<details>
+
+<summary>Solution</summary>
+
+When there is no any other root dir indicator for the language server, it's set to use the current working
+directory as the root. However, in some edge cases you might get this error. I'm not quite sure what's causing this.
+But you can resolve this issue by making the current project folder a git repository. Following command
+will do that and you should see `.git` directory in the project folder afterwards.
+
+- Make current folder a git repository
+
+```shell
+git init
+```
+- Re-open neovim
+
+</details>
+
 ## :no_entry: How to remove noisy and annoying `jdtls` notifications
 
 <details>
@@ -115,19 +140,14 @@ require("lspconfig").jdtls.setup({
 
 </details>
 
-## :no_entry: LSP doesn't work on Maven projects
+## :no_entry: `Unknown purl type: openvsx`
 
 <details>
 
 <summary>Solution</summary>
 
-- Go to the project and run
+This is not related to `nvim-java` but you can solve it by updating `mason.nvim` plugin.
 
-```shell
-mvn eclipse:clean eclipse:eclipse
-```
-- Now open the project in Neovim
-
-Read [this](https://docs.geotools.org/latest/userguide/build/maven/eclipse.html) article for more information
+Case of this error is, mason-registry recently added packages from openvsx registry. However, old mason.nvim plugin does not know how to process this registry type.
 
 </details>
