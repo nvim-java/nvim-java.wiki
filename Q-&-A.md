@@ -100,10 +100,27 @@ Read [this](https://docs.geotools.org/latest/userguide/build/maven/eclipse.html)
 
 <summary>Solution</summary>
 
-When there is no any other root dir indicator for the language server, it's set to use the current working
-directory as the root. However, in some edge cases you might get this error. I'm not quite sure what's causing this.
-But you can resolve this issue by making the current project folder a git repository. Following command
-will do that and you should see `.git` directory in the project folder afterwards.
+If you are getting this error, that means `jdtls` having a hard time finding the root of the project.
+This mostly happens when one of the parent directories is a `git` repository. If you are someone who
+manages the dotfiles in the `$HOME` directory using a git repository, you might see this error.
+
+- As a solution, you can make the current project root a git repository by running `git init`
+- Another option would be to pass the root markers when setting up `nvim-java` but not pass `.git`
+
+```lua
+require('java').setup({
+  root_markers = {
+    'settings.gradle',
+    'settings.gradle.kts',
+    'pom.xml',
+    'build.gradle',
+    'mvnw',
+    'gradlew',
+    'build.gradle',
+    'build.gradle.kts'
+  },
+})
+```
 
 - Make current folder a git repository
 
