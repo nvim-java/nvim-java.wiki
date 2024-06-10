@@ -157,6 +157,24 @@ require("lspconfig").jdtls.setup({
 
 </details>
 
+## :no_entry: Disable OpenJDK-17 auto installation
+
+<details>
+
+<summary>Solution</summary>
+
+We are installing `jdk-17` because that's the recommended runtime to run `jdtls`. However, if you have `jdk-17` already, you can use that instead. To disable auto install, set `jdk.auto_install` to `false`
+
+```lua
+require('java').setup({
+  jdk = {
+    auto_install = false,
+  },
+})
+```
+ 
+</details>
+
 ## :no_entry: `Unknown purl type: openvsx`
 
 <details>
