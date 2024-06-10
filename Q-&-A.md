@@ -1,3 +1,23 @@
+## :no_entry: How to clean rebuild
+
+<details>
+
+<summary>Solution</summary>
+
+Unfortunately, we don't have command to auto update the classpath when you change dependencies, or jdk. Without force rebuild, changes will not be applied. So for now, you can manually remove following files.
+
+**In the project**, remove,
+
+- `.classpath`
+- `.project`
+
+**In cache**, remove,
+
+- `$HOME/.cache/jdtls`
+- `$HOME/.cache/nvim/jdtls`
+
+</details>
+
 ## :no_entry: `Cannot find package "xxxxx"`
 
 <details>
