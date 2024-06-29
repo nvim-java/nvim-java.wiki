@@ -28,14 +28,7 @@ return {
       opts = {
         handlers = {
           ['jdtls'] = function()
-            require('java').setup({
-              jdk = {
-                auto_install = false,
-              },
-              notifications = {
-                dap = false,
-              },
-            })
+            require('java').setup()
           end,
         },
       },
