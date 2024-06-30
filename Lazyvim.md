@@ -24,11 +24,18 @@ return {
   config = false,
   dependencies = {
     {
-      'williamboman/mason-lspconfig.nvim',
+      'neovim/nvim-lspconfig',
       opts = {
-        handlers = {
-          ['jdtls'] = function()
-            require('java').setup()
+        servers = {
+          jdtls = {
+            -- Your custom jdtls settings goes here
+          },
+        },
+        setup = {
+          jdtls = function()
+            require('java').setup({
+              -- Your custom nvim-java configuration goes here
+            })
           end,
         },
       },
