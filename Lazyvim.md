@@ -13,7 +13,7 @@ If you just want to try it out, I have [this devcontainer environment](https://g
 > [!IMPORTANT]
 > For debugging, install `dap.core` `LazyExtra` package
 
-Installing nvim-java is super easy
+Installing `nvim-java` is super easy
 
 - Create a new file for java plugin `~/.config/nvim/lua/plugins/java/init.lua`
 - Add the following content to the file
