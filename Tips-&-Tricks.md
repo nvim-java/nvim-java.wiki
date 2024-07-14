@@ -33,6 +33,8 @@
 
 <summary>Solution</summary>
 
+Code actions can be run using the `vim.lsp.buf.code_action()` but if you want to perform a specific code action, you can use following. 
+
 ```lua
 vim.lsp.buf.code_action({
   context = { only = { "<code_action>" } },
