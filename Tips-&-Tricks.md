@@ -9,6 +9,7 @@
 ```vim
 :Telescope lsp_dynamic_workspace_symbols
 ```
+
 ![image](https://github.com/nvim-java/nvim-java/assets/18459807/5c3be6a3-16ee-4745-a202-71d17ea0f130)
 
 
@@ -17,9 +18,51 @@
 ```vim
 :FzfLua lsp_live_workspace_symbols
 ```
-![image](https://github.com/nvim-java/nvim-java/assets/18459807/09932ab9-f9eb-40fc-b302-081256e48adf)
 
+![image](https://github.com/nvim-java/nvim-java/assets/18459807/09932ab9-f9eb-40fc-b302-081256e48adf)
 
 </details>
 
+# Running Code Actions
 
+> [!WARNING]
+> We are still working on some of the code actions. If a code actions is missing you really want, request the feature [here](https://github.com/nvim-java/nvim-java/issues/new?assignees=&labels=enhancement&projects=&template=feature_request.yml&title=feature%3A+).
+> This helps us to prioritize the most requested features first.
+
+<details>
+
+<summary>Solution</summary>
+
+```lua
+vim.lsp.buf.code_action({
+  context = { only = { "<code_action>" } },
+                     -- ^^^^^^^^^^^^^ Replace the actual code action you want to perform
+  apply = true,
+})
+```
+
+## Available code actions are
+
+- `quickassist`
+- `refactor.assign.field`
+- `refactor.assign.variable`
+- `refactor.change.signature`
+- `refactor.extract.constant`
+- `refactor.extract.field`
+- `refactor.extract.function`
+- `refactor.extract.interface`
+- `refactor.extract.variable`
+- `refactor.introduce.parameter`
+- `refactor.move`
+- `source.generate`
+- `source.generate.accessors`
+- `source.generate.constructors`
+- `source.generate.delegateMethods`
+- `source.generate.finalModifiers`
+- `source.generate.hashCodeEquals`
+- `source.generate.toString`
+- `source.organizeImports`
+- `source.overrideMethods`
+- `source.sortMembers`
+
+</details>
