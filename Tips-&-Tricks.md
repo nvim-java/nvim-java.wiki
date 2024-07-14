@@ -43,7 +43,7 @@ vim.lsp.buf.code_action({
 })
 ```
 
-## Available code actions are
+#### Available code actions are
 
 - `quickassist`
 - `refactor.assign.field`
