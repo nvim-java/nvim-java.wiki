@@ -33,6 +33,8 @@
 
 <summary>Solution</summary>
 
+## Basics
+
 Code actions can be run using the `vim.lsp.buf.code_action()` but if you want to perform a specific code action, you can use following. 
 
 ```lua
@@ -40,10 +42,11 @@ vim.lsp.buf.code_action({
   context = { only = { "<code_action>" } },
                      -- ^^^^^^^^^^^^^ Replace the actual code action you want to perform
   apply = true,
+  -- ^^ if there is only one action, directly apply it without selection prompt
 })
 ```
 
-#### Available code actions are
+## Available code actions
 
 - `quickassist`
 - `refactor.assign.field`
@@ -66,5 +69,16 @@ vim.lsp.buf.code_action({
 - `source.organizeImports`
 - `source.overrideMethods`
 - `source.sortMembers`
+
+# Keymap for Code Action
+
+```lua
+vim.keymap.set('n', '<leader>co', function()
+  vim.lsp.buf.code_action({
+    context = { only = { 'source.organizeImports' } },
+    apply = true,
+  })
+end)
+```
 
 </details>
