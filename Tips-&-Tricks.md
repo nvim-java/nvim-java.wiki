@@ -70,7 +70,7 @@ vim.lsp.buf.code_action({
 - `source.overrideMethods`
 - `source.sortMembers`
 
-# Keymap for Code Action
+## Keymap for Code Action
 
 Following will set <kbd>leader</kbd> + <kbd>c</kbd> + <kbd>o</kbd>. 
 By registering the keymap on `jdtls` `on_attach` event, we can make sure it's only added within Java projects.
