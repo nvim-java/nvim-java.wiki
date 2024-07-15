@@ -72,6 +72,9 @@ vim.lsp.buf.code_action({
 
 # Keymap for Code Action
 
+Following will set <kbd>leader</kbd> + <kbd>c</kbd> + <kbd>o</kbd>. 
+By registering the keymap on `jdtls` `on_attach` event, we can make sure it's only added within Java projects.
+
 ```lua
 vim.keymap.set('n', '<leader>co', function()
   vim.lsp.buf.code_action({
