@@ -1,4 +1,4 @@
-# Workspace Symbols Search
+# ⚡ Workspace Symbols Search
 
 > [!CAUTION]
 > Telescope doesn't seem to work stably for symbol search. We highly recommend using Fzf-lua instead!
@@ -24,7 +24,7 @@
 
 </details>
 
-# Running Code Actions
+# ⚡ Running Code Actions
 
 > [!WARNING]
 > We are still working on some of the code actions. If a code actions is missing you really want, request the feature [here](https://github.com/nvim-java/nvim-java/issues/new?assignees=&labels=enhancement&projects=&template=feature_request.yml&title=feature%3A+).
