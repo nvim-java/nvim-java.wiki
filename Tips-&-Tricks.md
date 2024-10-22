@@ -1,3 +1,4 @@
+---
 # ⚡ Workspace Symbols Search
 
 > [!CAUTION]
@@ -24,6 +25,7 @@
 
 </details>
 
+---
 # ⚡ Running Code Actions
 
 > [!WARNING]
