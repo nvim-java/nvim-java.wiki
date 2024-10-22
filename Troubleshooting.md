@@ -1,3 +1,4 @@
+---
 ## :no_entry: Mason failed to install jdtls -> `Cannot find package "xxxxx"`
 
 <details>
@@ -77,6 +78,7 @@ return {
 
 </details>
 
+---
 ## :no_entry: How to clean rebuild
 
 <details>
@@ -97,6 +99,7 @@ Unfortunately, we don't have command to auto update the classpath when you chang
 
 </details>
 
+---
 ## :no_entry: LSP doesn't work on Maven projects
 
 <details>
@@ -114,6 +117,7 @@ Read [this](https://docs.geotools.org/latest/userguide/build/maven/eclipse.html)
 
 </details>
 
+---
 ## :no_entry: `To enrich the config, XXX should already be present`
 
 <details>
@@ -151,6 +155,7 @@ git init
 
 </details>
 
+---
 ## :no_entry: How to remove noisy and annoying `jdtls` notifications
 
 <details>
@@ -177,6 +182,7 @@ require("lspconfig").jdtls.setup({
 
 </details>
 
+---
 ## :no_entry: Disable OpenJDK-17 auto installation
 
 <details>
@@ -195,6 +201,7 @@ require('java').setup({
  
 </details>
 
+---
 ## :no_entry: `Unknown purl type: openvsx`
 
 <details>
