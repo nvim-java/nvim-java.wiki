@@ -5,7 +5,7 @@
 
 <summary>Solution</summary>
 
-`nvim-java` is using specific versions for some packages such as `jdtls` that's different from the main Mason.nvim registry. Reason for that is to avoid breakage due to package update. For this, `nvim-java` has a custom mason-registry [here](https://github.com/nvim-java/mason-registry) contain those packages. `nvim-java` passes that registry in the lazy configuration using [lazy.lua](https://github.com/nvim-java/nvim-java/blob/main/lazy.lua) however, this might not be passed to the `require('mason').setup()` function if you skips passing the default options. 
+`nvim-java` is using specific versions for some packages such as `jdtls` that's different from the main Mason.nvim registry. Reason for that is to avoid breakage due to package update. For this, `nvim-java` has a custom mason-registry [here](https://github.com/nvim-java/mason-registry) containing those packages. `nvim-java` passes that custom registry in the lazy configuration using [lazy.lua](https://github.com/nvim-java/nvim-java/blob/main/lazy.lua) however, this might not be passed to the `require('mason').setup()` function if you skips passing the default options. 
 
 So, this issue probably occurs due to the way you have configured Mason.nvim. Follow the instructions below to correctly configure Mason.nvim using Lazy.nvim.
 
