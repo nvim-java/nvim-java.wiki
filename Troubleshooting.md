@@ -5,7 +5,7 @@
 
 <summary>Solution</summary>
 
-This issue occurs due to the way you have configured Mason.nvim. Follow the instructions below to correctly configure Mason.nvim using Lazy.nvim.
+nvim-java is using specific versions for some packages such as `jdtls` that's different from the main Mason.nvim repository. Reason for that is to avoid breakage due to package update. For this, nvim-java has a different mason-registry [here](https://github.com/nvim-java/mason-registry). If you are not registering the custom registry correctly, then this issue could occur. This issue probably occurs due to the way you have configured Mason.nvim. Follow the instructions below to correctly configure Mason.nvim using Lazy.nvim.
 
 ### Method 1: use `opts` instead of `config` function to setup mason
 
